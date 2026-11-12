@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Real-time Blind X-ray Image Super-resolution · Anubhav Agrawal</title>
-  <meta name="description" content="Case study: single-image blind super-resolution and denoising on live cath-lab feeds — PyTorch to TensorRT INT8, 600+ FPS on RTX 4090, at $200K+ ARR." />
+  <meta name="description" content="Case study: single-image blind super-resolution and denoising on live cath-lab feeds — PyTorch to TensorRT INT8, sub-5 ms per frame on RTX 4090, at $200K+ ARR." />
   <link rel="canonical" href="https://anubhavagr.github.io/projects/xray-superres.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Real-time blind X-ray image super-resolution" />
-  <meta property="og:description" content="Single-image blind super-resolution and denoising on live cath-lab feeds — owned end-to-end, 600+ FPS at $200K+ ARR." />
+  <meta property="og:description" content="Single-image blind super-resolution and denoising on live cath-lab feeds — owned end-to-end, sub-5 ms per frame at $200K+ ARR." />
   <meta property="og:url" content="https://anubhavagr.github.io/projects/xray-superres.html" />
   <meta property="og:image" content="https://anubhavagr.github.io/assets/img/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -64,7 +64,7 @@
 
           <div class="article__meta">
             <div><b>Role</b><span>ML Engineer &amp; Team Lead · owner</span></div>
-            <div><b>Throughput</b><span>600+ FPS · RTX 4090</span></div>
+            <div><b>Speed</b><span>&lt;5 ms/frame · RTX 4090</span></div>
             <div><b>Latency</b><span>−70%</span></div>
             <div><b>ARR</b><span>$200K+</span></div>
           </div>
@@ -75,7 +75,7 @@
             <div class="h">TL;DR</div>
             <p style="margin:0;">I built <strong>AIMAG</strong> — single-image blind super-resolution and denoising for live
             fluoroscopy — and carried it through to revenue: <strong>PyTorch → ONNX → TensorRT</strong> with
-            INT8/FP16 quantization, served through FastAPI/C++ at <strong>600+ FPS on an RTX 4090</strong> with
+            INT8/FP16 quantization, served through FastAPI/C++ at <strong>sub-5 ms per frame on an RTX 4090</strong> with
             <strong>−70% latency</strong> and under 5% accuracy loss, alongside an automatic
             <strong>QCA pipeline (0.94 Dice, &lt;4 s)</strong> that cardiologists use mid-procedure.</p>
           </div>
@@ -100,7 +100,7 @@
           <h3>2. The quantization pipeline</h3>
           <p>The model only matters if it keeps up with a live feed alongside the rest of the imaging
           stack on one workstation. The path was <strong>PyTorch → ONNX → TensorRT</strong> with
-          INT8/FP16 quantization: <strong>600+ FPS on an RTX 4090</strong>, <strong>−70% latency</strong>,
+          INT8/FP16 quantization: <strong>sub-5 ms per frame on an RTX 4090</strong>, <strong>−70% latency</strong>,
           under 5% accuracy loss. Quantization was the single highest-leverage change in making real-time
           possible — the derivation of why INT8 barely hurts is
           <a href="../posts/int8-quantization.html" style="color:var(--accent); border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent);">the subject of this post</a>,
@@ -116,7 +116,7 @@
           <table>
             <thead><tr><th>Metric</th><th>Result</th><th>Conditions</th></tr></thead>
             <tbody>
-              <tr><td>Throughput</td><td><strong>600+ FPS</strong></td><td>RTX 4090, INT8/FP16, full pipeline</td></tr>
+              <tr><td>Per-frame latency</td><td><strong>&lt;5 ms</strong></td><td>4× upsampling · RTX 4090, INT8/FP16</td></tr>
               <tr><td>Latency</td><td><strong>−70%</strong></td><td>vs. the pre-optimization deployment</td></tr>
               <tr><td>Accuracy loss</td><td><strong>&lt;5%</strong></td><td>measured perceptual comparison vs FP32</td></tr>
               <tr><td>QCA segmentation</td><td><strong>0.94 Dice</strong></td><td>U-Net++/ResNet50, coronary vessels</td></tr>

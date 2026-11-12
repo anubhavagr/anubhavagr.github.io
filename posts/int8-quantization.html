@@ -66,7 +66,7 @@
           <div class="article__meta">
             <div><b>Topic</b><span>Post-training INT8</span></div>
             <div><b>In production</b><span>AIMAG · cath-lab X-ray</span></div>
-            <div><b>Payoff</b><span>600+ FPS · &lt;5% quality loss</span></div>
+            <div><b>Payoff</b><span>&lt;5 ms/frame · &lt;5% quality loss</span></div>
             <div><b>Repo</b><span><a href="https://github.com/anubhavagr/pytorch-cpp-tensorrt" target="_blank" rel="noopener" style="color:var(--accent); border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent);">pytorch-cpp-tensorrt</a></span></div>
           </div>
         </div>
@@ -81,7 +81,7 @@
               <strong>where to clip the value range</strong> (three calibration objectives pick three
               different answers — on purpose) and <strong>per-channel scaling for weights</strong> (worth
               +6 dB for free). Applied to a real-time X-ray product, it's how we hit
-              <strong>600+ FPS with &lt;5% quality loss</strong>.
+              <strong>sub-5 ms per frame with &lt;5% quality loss</strong>.
             </p>
           </div>
 
@@ -250,7 +250,7 @@
           </table>
           <p>
             On the AIMAG serving stack, entropy calibration + per-channel weights + an INT8/FP16 mix is
-            where <strong>600+ FPS on an RTX 4090, a 70% latency cut, 35% lower VRAM, and &lt;5% quality
+            where <strong>sub-5 ms per frame on an RTX 4090, a 70% latency cut, 35% lower VRAM, and &lt;5% quality
             loss</strong> came from. The "&lt;5%" is doing real work in that sentence — it's a measured
             perceptual comparison on clinical-style imagery, and it's the number that made sign-off
             possible.
