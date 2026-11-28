@@ -39,6 +39,20 @@ window.SITE_DATA = {
         { v: "0.94", l: "Dice · QCA" }
       ],
       chips: ["PyTorch", "TensorRT", "ONNX", "INT8/FP16", "FastAPI", "C++"]
+    },
+    {
+      title: "On-device Hindi voice pipeline — speech in, speech out, no cloud",
+      href: "projects/voice-pipeline.html",
+      tag: "Speech · On-Device Inference · MLX & CoreML",
+      blurb:
+        "A Hindi voice assistant that runs entirely on a laptop. Roofline analysis picked the precision before any code was optimised, then five measured changes took voice-to-voice latency from 2,217 ms to 291 ms on an M4 Pro.",
+      kpis: [
+        { v: "291 ms", l: "voice-to-voice" },
+        { v: "7.6×", l: "faster end to end" },
+        { v: "141 ms", l: "to first audio" },
+        { v: "0", l: "network calls" }
+      ],
+      chips: ["MLX", "CoreML", "4-bit quantization", "Streaming STT", "Silero VAD"]
     }
   ],
 
